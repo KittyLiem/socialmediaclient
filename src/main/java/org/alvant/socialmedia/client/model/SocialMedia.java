@@ -28,18 +28,18 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
  */
 @JsonPropertyOrder({
   SocialMedia.JSON_PROPERTY_ID,
-  SocialMedia.JSON_PROPERTY_SOCIAL_MEDIA,
+  SocialMedia.JSON_PROPERTY_SOCIAL_MEDIA_NAME,
   SocialMedia.JSON_PROPERTY_LINK
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-03-16T13:09:37.727841+01:00[Europe/Amsterdam]", comments = "Generator version: 7.20.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-03-24T18:25:13.524284+01:00[Europe/Amsterdam]", comments = "Generator version: 7.20.0")
 public class SocialMedia {
   public static final String JSON_PROPERTY_ID = "id";
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private Long id;
 
-  public static final String JSON_PROPERTY_SOCIAL_MEDIA = "socialMedia";
+  public static final String JSON_PROPERTY_SOCIAL_MEDIA_NAME = "socialMediaName";
   @jakarta.annotation.Nonnull
-  private String socialMedia;
+  private String socialMediaName;
 
   public static final String JSON_PROPERTY_LINK = "link";
   @jakarta.annotation.Nonnull
@@ -48,7 +48,7 @@ public class SocialMedia {
   public SocialMedia() {
   }
 
-  public SocialMedia id(@jakarta.annotation.Nonnull Long id) {
+  public SocialMedia id(@jakarta.annotation.Nullable Long id) {
     
     this.id = id;
     return this;
@@ -58,44 +58,44 @@ public class SocialMedia {
    * Get id
    * @return id
    */
-  @jakarta.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Long getId() {
     return id;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(@jakarta.annotation.Nonnull Long id) {
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setId(@jakarta.annotation.Nullable Long id) {
     this.id = id;
   }
 
-  public SocialMedia socialMedia(@jakarta.annotation.Nonnull String socialMedia) {
+  public SocialMedia socialMediaName(@jakarta.annotation.Nonnull String socialMediaName) {
     
-    this.socialMedia = socialMedia;
+    this.socialMediaName = socialMediaName;
     return this;
   }
 
   /**
-   * Get socialMedia
-   * @return socialMedia
+   * Get socialMediaName
+   * @return socialMediaName
    */
   @jakarta.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_SOCIAL_MEDIA, required = true)
+  @JsonProperty(value = JSON_PROPERTY_SOCIAL_MEDIA_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public String getSocialMedia() {
-    return socialMedia;
+  public String getSocialMediaName() {
+    return socialMediaName;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_SOCIAL_MEDIA, required = true)
+  @JsonProperty(value = JSON_PROPERTY_SOCIAL_MEDIA_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSocialMedia(@jakarta.annotation.Nonnull String socialMedia) {
-    this.socialMedia = socialMedia;
+  public void setSocialMediaName(@jakarta.annotation.Nonnull String socialMediaName) {
+    this.socialMediaName = socialMediaName;
   }
 
   public SocialMedia link(@jakarta.annotation.Nonnull String link) {
@@ -134,13 +134,13 @@ public class SocialMedia {
     }
     SocialMedia socialMedia = (SocialMedia) o;
     return Objects.equals(this.id, socialMedia.id) &&
-        Objects.equals(this.socialMedia, socialMedia.socialMedia) &&
+        Objects.equals(this.socialMediaName, socialMedia.socialMediaName) &&
         Objects.equals(this.link, socialMedia.link);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, socialMedia, link);
+    return Objects.hash(id, socialMediaName, link);
   }
 
   @Override
@@ -148,7 +148,7 @@ public class SocialMedia {
     StringBuilder sb = new StringBuilder();
     sb.append("class SocialMedia {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    socialMedia: ").append(toIndentedString(socialMedia)).append("\n");
+    sb.append("    socialMediaName: ").append(toIndentedString(socialMediaName)).append("\n");
     sb.append("    link: ").append(toIndentedString(link)).append("\n");
     sb.append("}");
     return sb.toString();

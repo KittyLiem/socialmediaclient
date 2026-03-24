@@ -27,14 +27,14 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
  * SocialMediaRequest
  */
 @JsonPropertyOrder({
-  SocialMediaRequest.JSON_PROPERTY_SOCIAL_MEDIA,
+  SocialMediaRequest.JSON_PROPERTY_SOCIAL_MEDIA_NAME,
   SocialMediaRequest.JSON_PROPERTY_LINK
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-03-16T13:09:37.727841+01:00[Europe/Amsterdam]", comments = "Generator version: 7.20.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-03-24T18:25:13.524284+01:00[Europe/Amsterdam]", comments = "Generator version: 7.20.0")
 public class SocialMediaRequest {
-  public static final String JSON_PROPERTY_SOCIAL_MEDIA = "socialMedia";
+  public static final String JSON_PROPERTY_SOCIAL_MEDIA_NAME = "socialMediaName";
   @jakarta.annotation.Nonnull
-  private String socialMedia;
+  private String socialMediaName;
 
   public static final String JSON_PROPERTY_LINK = "link";
   @jakarta.annotation.Nonnull
@@ -43,29 +43,29 @@ public class SocialMediaRequest {
   public SocialMediaRequest() {
   }
 
-  public SocialMediaRequest socialMedia(@jakarta.annotation.Nonnull String socialMedia) {
+  public SocialMediaRequest socialMediaName(@jakarta.annotation.Nonnull String socialMediaName) {
     
-    this.socialMedia = socialMedia;
+    this.socialMediaName = socialMediaName;
     return this;
   }
 
   /**
-   * Get socialMedia
-   * @return socialMedia
+   * Get socialMediaName
+   * @return socialMediaName
    */
   @jakarta.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_SOCIAL_MEDIA, required = true)
+  @JsonProperty(value = JSON_PROPERTY_SOCIAL_MEDIA_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public String getSocialMedia() {
-    return socialMedia;
+  public String getSocialMediaName() {
+    return socialMediaName;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_SOCIAL_MEDIA, required = true)
+  @JsonProperty(value = JSON_PROPERTY_SOCIAL_MEDIA_NAME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSocialMedia(@jakarta.annotation.Nonnull String socialMedia) {
-    this.socialMedia = socialMedia;
+  public void setSocialMediaName(@jakarta.annotation.Nonnull String socialMediaName) {
+    this.socialMediaName = socialMediaName;
   }
 
   public SocialMediaRequest link(@jakarta.annotation.Nonnull String link) {
@@ -103,20 +103,20 @@ public class SocialMediaRequest {
       return false;
     }
     SocialMediaRequest socialMediaRequest = (SocialMediaRequest) o;
-    return Objects.equals(this.socialMedia, socialMediaRequest.socialMedia) &&
+    return Objects.equals(this.socialMediaName, socialMediaRequest.socialMediaName) &&
         Objects.equals(this.link, socialMediaRequest.link);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(socialMedia, link);
+    return Objects.hash(socialMediaName, link);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SocialMediaRequest {\n");
-    sb.append("    socialMedia: ").append(toIndentedString(socialMedia)).append("\n");
+    sb.append("    socialMediaName: ").append(toIndentedString(socialMediaName)).append("\n");
     sb.append("    link: ").append(toIndentedString(link)).append("\n");
     sb.append("}");
     return sb.toString();

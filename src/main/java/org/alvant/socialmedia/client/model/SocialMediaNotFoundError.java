@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonPropertyOrder({
   SocialMediaNotFoundError.JSON_PROPERTY_MESSAGE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-03-16T13:09:37.727841+01:00[Europe/Amsterdam]", comments = "Generator version: 7.20.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-03-24T18:25:13.524284+01:00[Europe/Amsterdam]", comments = "Generator version: 7.20.0")
 public class SocialMediaNotFoundError {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @jakarta.annotation.Nullable

@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**socialMedia** | **String** |  |  |
+|**socialMediaName** | **String** |  |  |
 |**link** | **String** |  |  |
 
 

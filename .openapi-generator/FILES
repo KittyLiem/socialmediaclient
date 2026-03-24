@@ -1,16 +1,15 @@
 .github/workflows/maven.yml
 .gitignore
-.openapi-generator-ignore
 .travis.yml
 README.md
 api/openapi.yaml
 build.gradle
 build.sbt
+docs/DefaultApi.md
 docs/Error.md
 docs/SocialMedia.md
 docs/SocialMediaNotFoundError.md
 docs/SocialMediaRequest.md
-docs/SocialmediasApi.md
 git_push.sh
 gradle.properties
 gradle/wrapper/gradle-wrapper.jar
@@ -20,7 +19,7 @@ gradlew.bat
 pom.xml
 settings.gradle
 src/main/AndroidManifest.xml
-src/main/java/org/alvant/socialmedia/client/api/SocialmediasApi.java
+src/main/java/org/alvant/socialmedia/client/api/DefaultApi.java
 src/main/java/org/alvant/socialmedia/client/invoker/ApiClient.java
 src/main/java/org/alvant/socialmedia/client/invoker/BaseApi.java
 src/main/java/org/alvant/socialmedia/client/invoker/JavaTimeFormatter.java
@@ -37,8 +36,3 @@ src/main/java/org/alvant/socialmedia/client/model/Error.java
 src/main/java/org/alvant/socialmedia/client/model/SocialMedia.java
 src/main/java/org/alvant/socialmedia/client/model/SocialMediaNotFoundError.java
 src/main/java/org/alvant/socialmedia/client/model/SocialMediaRequest.java
-src/test/java/org/alvant/socialmedia/client/api/SocialmediasApiTest.java
-src/test/java/org/alvant/socialmedia/client/model/ErrorTest.java
-src/test/java/org/alvant/socialmedia/client/model/SocialMediaNotFoundErrorTest.java
-src/test/java/org/alvant/socialmedia/client/model/SocialMediaRequestTest.java
-src/test/java/org/alvant/socialmedia/client/model/SocialMediaTest.java

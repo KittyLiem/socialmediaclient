@@ -4,7 +4,7 @@ SocialMedia OpenAPI Specification for social media links operations
 
 - API version: 0.0.1-SNAPSHOT
 
-- Build date: 2026-03-16T13:09:37.727841+01:00[Europe/Amsterdam]
+- Build date: 2026-03-24T18:25:13.524284+01:00[Europe/Amsterdam]
 
 - Generator version: 7.20.0
 
@@ -90,21 +90,21 @@ Please follow the [installation](#installation) instruction and execute the foll
 import org.alvant.socialmedia.client.invoker.*;
 import org.alvant.socialmedia.client.invoker.auth.*;
 import org.alvant.socialmedia.client.model.*;
-import org.alvant.socialmedia.client.api.SocialmediasApi;
+import org.alvant.socialmedia.client.api.DefaultApi;
 
-public class SocialmediasApiExample {
+public class DefaultApiExample {
 
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://localhost:8080");
         
-        SocialmediasApi apiInstance = new SocialmediasApi(defaultClient);
-        SocialMediaRequest socialMediaRequest = new SocialMediaRequest(); // SocialMediaRequest | create a socialmedia link
+        DefaultApi apiInstance = new DefaultApi(defaultClient);
+        SocialMediaRequest socialMediaRequest = new SocialMediaRequest(); // SocialMediaRequest | create a social media name with link
         try {
             SocialMedia result = apiInstance.createSocialMedia(socialMediaRequest);
             System.out.println(result);
         } catch (ApiException e) {
-            System.err.println("Exception when calling SocialmediasApi#createSocialMedia");
+            System.err.println("Exception when calling DefaultApi#createSocialMedia");
             System.err.println("Status code: " + e.getCode());
             System.err.println("Reason: " + e.getResponseBody());
             System.err.println("Response headers: " + e.getResponseHeaders());
@@ -121,11 +121,11 @@ All URIs are relative to *http://localhost:8080*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*SocialmediasApi* | [**createSocialMedia**](docs/SocialmediasApi.md#createSocialMedia) | **POST** /socialmedias | Create a social media link
-*SocialmediasApi* | [**deleteSocialMedia**](docs/SocialmediasApi.md#deleteSocialMedia) | **DELETE** /socialmedias/{id} | Delete a social media by id
-*SocialmediasApi* | [**getAllSocialMedias**](docs/SocialmediasApi.md#getAllSocialMedias) | **GET** /socialmedias | Get all socialmedias
-*SocialmediasApi* | [**getSocialMedia**](docs/SocialmediasApi.md#getSocialMedia) | **GET** /socialmedias/{id} | Get social media by id
-*SocialmediasApi* | [**updateSocialMedia**](docs/SocialmediasApi.md#updateSocialMedia) | **PUT** /socialmedias/{id} | Update a socialmedia information
+*DefaultApi* | [**createSocialMedia**](docs/DefaultApi.md#createSocialMedia) | **POST** /socialmedias | Create a social media link
+*DefaultApi* | [**deleteSocialMedia**](docs/DefaultApi.md#deleteSocialMedia) | **DELETE** /socialmedias/{id} | Delete a social media by id
+*DefaultApi* | [**getAllSocialMedias**](docs/DefaultApi.md#getAllSocialMedias) | **GET** /socialmedias | Get all social medias
+*DefaultApi* | [**getSocialMediaById**](docs/DefaultApi.md#getSocialMediaById) | **GET** /socialmedias/{id} | Get social media by id
+*DefaultApi* | [**updateSocialMedia**](docs/DefaultApi.md#updateSocialMedia) | **PUT** /socialmedias/{id} | Update a social media information
 
 
 ## Documentation for Models

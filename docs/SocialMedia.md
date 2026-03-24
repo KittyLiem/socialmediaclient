@@ -7,8 +7,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | **Long** |  |  |
-|**socialMedia** | **String** |  |  |
+|**id** | **Long** |  |  [optional] |
+|**socialMediaName** | **String** |  |  |
 |**link** | **String** |  |  |
 
 
