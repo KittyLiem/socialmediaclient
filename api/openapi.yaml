@@ -1,192 +1,187 @@
 openapi: 3.0.3
 info:
+  title: SocialMedia OpenAPI Specification for social media links operations
   description: |-
     A simple social media API that allows four operations:
     - create a social media link
     - read a social media link
     - update a social media link
     - delete a social media link
-  title: SocialMedia OpenAPI Specification for social media links operations
   version: 0.0.1-SNAPSHOT
 servers:
-- description: Local development server
-  url: http://localhost:8080
+  - url: http://localhost:8080
+    description: Local development server
 paths:
   /socialmedias:
-    get:
-      description: Get all social medias
-      operationId: getAllSocialMedias
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                items:
-                  $ref: "#/components/schemas/SocialMedia"
-                type: array
-          description: Success
-      summary: Get all social medias
-      x-accepts:
-      - application/json
     post:
+      summary: Create a social media link
       description: Create a social media link
       operationId: createSocialMedia
       requestBody:
+        description: create a social media name with link
+        required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SocialMediaRequest"
-        description: create a social media name with link
-        required: true
+              $ref: '#/components/schemas/SocialMediaRequest'
       responses:
-        "201":
+        '201':
+          description: Success
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SocialMedia"
-          description: Success
-        "400":
+                $ref: '#/components/schemas/SocialMedia'
+        '400':
           description: invalid input
-      summary: Create a social media link
-      x-content-type: application/json
-      x-accepts:
-      - application/json
+        '409':
+          description: SocialMedia already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      summary: Get all social medias
+      description: Get all social medias
+      operationId: getAllSocialMedias
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SocialMedia'
   /socialmedias/{id}:
-    delete:
-      description: Delete a social media by id
-      operationId: deleteSocialMedia
-      parameters:
-      - explode: false
+    parameters:
+      - name: id
         in: path
-        name: id
         required: true
         schema:
-          format: int64
           type: integer
-        style: simple
-      responses:
-        "204":
-          description: Delete successfully
-      summary: Delete a social media by id
-      x-accepts:
-      - application/json
+          format: int64
     get:
+      summary: Get social media by id
       description: Get social media by id
       operationId: getSocialMediaById
-      parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          format: int64
-          type: integer
-        style: simple
       responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SocialMedia"
+        '200':
           description: Success
-        "404":
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SocialMediaNotFoundError"
+                $ref: '#/components/schemas/SocialMedia'
+        '400':
+          description: Invalid id or request data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
           description: SocialMedia not found
-      summary: Get social media by id
-      x-accepts:
-      - application/json
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     put:
+      summary: Update a social media information
       description: Update social media information using id
       operationId: updateSocialMedia
       parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          format: int64
-          type: integer
-        style: simple
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
       requestBody:
+        description: update social media information
+        required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SocialMediaRequest"
-        description: update social media information
-        required: true
+              $ref: '#/components/schemas/SocialMediaRequest'
       responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SocialMedia"
+        '200':
           description: Success
-        "404":
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SocialMediaNotFoundError"
+                $ref: '#/components/schemas/SocialMedia'
+        '400':
+          description: Invalid input
+        '404':
           description: SocialMedia not found
-      summary: Update a social media information
-      x-content-type: application/json
-      x-accepts:
-      - application/json
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Delete a social media by id
+      description:  Delete a social media by id
+      operationId: deleteSocialMedia
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Delete successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SocialMedia'
+        '400':
+          description: Invalid input
+        '404':
+          description: SocialMedia not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   schemas:
     SocialMedia:
-      example:
-        socialMediaName: LinkedIn
-        link: 'www.linkedin.com/in/kittyliem '
-        id: 1
+      type: object
       properties:
         id:
-          example: 1
-          format: int64
           type: integer
+          format: int64
+          example: 1
         socialMediaName:
-          example: LinkedIn
           type: string
+          example: "LinkedIn"
         link:
-          example: 'www.linkedin.com/in/kittyliem '
           type: string
+          example: "www.linkedin.com/in/kittyliem "
       required:
-      - link
-      - socialMediaName
-      type: object
-    SocialMediaNotFoundError:
-      example:
-        message: message
-      properties:
-        message:
-          type: string
-      type: object
+        - socialMediaName
+        - link
     SocialMediaRequest:
-      example:
-        socialMediaName: LinkedIn
-        link: 'www.linkedin.com/in/kittyliem '
+      type: object
       properties:
         socialMediaName:
-          example: LinkedIn
           type: string
+          example: "LinkedIn"
         link:
-          example: 'www.linkedin.com/in/kittyliem '
           type: string
+          example: "www.linkedin.com/in/kittyliem "
       required:
-      - link
-      - socialMediaName
-      type: object
+        - socialMediaName
+        - link
     Error:
+      type: object
+      required:
+        - code
+        - message
       properties:
         code:
-          format: int32
           type: integer
+          format: int32
         message:
           type: string
-      required:
-      - code
-      - message
-      type: object
-
